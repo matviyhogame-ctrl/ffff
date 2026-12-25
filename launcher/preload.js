@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('nyLauncher',{installMod:()=>ipcRenderer.invoke('install-mod'),openMods:()=>ipcRenderer.invoke('open-mods'),launchMinecraft:()=>ipcRenderer.invoke('launch-minecraft')});
