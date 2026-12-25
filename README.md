@@ -1,40 +1,43 @@
-# NY POGODY VISUALS — BETA 0.1
+# NY POGODY VISUALS
 
-Minecraft Java Edition client project. The custom ClickGUI is intended to appear **inside Minecraft**, not as a replacement for the vanilla main menu.
+Client-side Minecraft Java mod and Windows launcher. Theme: premium dark UI with red accents and subtle Ну, погоди! easter eggs.
 
-## Project structure
-- `mod/` — Fabric client mod for Minecraft 1.21.1.
-- `launcher/` — Electron desktop launcher shell.
-- `gradle.properties`, `settings.gradle`, `build.gradle` — Gradle project configuration.
-
-## Requirements
-- Windows 10/11
-- JDK 21
+## Current target
 - Minecraft Java 1.21.1
-- Fabric Loader 0.16.5+ and Fabric API
+- Fabric Loader 0.16.5+
+- Fabric API 0.110.0+1.21.1
+- Java 21
+
+## Working in-game modules
+- **Fullbright** — raises client gamma while enabled and restores the previous value when disabled.
+- **Custom Crosshair** — draws a compact red crosshair.
+- **FPS Counter** — displays current FPS.
+- **Coordinates** — displays player block coordinates.
+- **Keystrokes** — live WASD indicator.
+- **Zoom** — hold **C** to zoom; release to restore the previous FOV.
+
+Open the ClickGUI with **Right Shift**. Module states are saved in `.minecraft/config/ny-pogody-visuals.properties`. The menu does not pause single-player.
 
 ## Build the mod
-From the repository root:
-
+Install JDK 21 and Gradle 8.10.2, then run:
 ```bash
-gradlew.bat :mod:build
+gradle :mod:build
 ```
+The remapped jar is `mod/build/libs/ny-pogody-visuals-0.1.0.jar`.
 
-The JAR should be generated in `mod/build/libs/`. Install Fabric API and copy the mod JAR into `%AppData%\\.minecraft\\mods`.
-
-In game, press **Right Shift** to open the NY POGODY ClickGUI.
-
-## Build the Windows launcher installer
-```bash
+## Build the Windows launcher
+After building the mod:
+```powershell
+New-Item -ItemType Directory -Force launcher/resources
+Copy-Item mod/build/libs/ny-pogody-visuals-0.1.0.jar launcher/resources/mod.jar
 cd launcher
 npm install
 npm run dist
 ```
+The launcher can install the bundled mod into `.minecraft/mods`, open that folder, and open the official Minecraft Launcher. Install Fabric Loader 1.21.1 and Fabric API separately, then select the Fabric profile.
 
-The NSIS installer is generated in `launcher/dist/`. This build has not been run in this environment.
+## Automated Windows build
+GitHub Actions workflow `.github/workflows/build.yml` builds the Fabric jar, packages it into the Electron launcher, and uploads the Windows installer and mod jar as workflow artifacts. Open the repository's **Actions** tab and download the artifact named `NY-POGODY-VISUALS-Windows` after the run completes.
 
-## Current beta limitations
-- The ClickGUI is an in-game UI prototype. Module toggles currently change UI state only; their actual visual/game effects still need implementation.
-- The Electron launcher is a shell, not a complete Minecraft launcher. It does not yet download game versions, perform Microsoft authentication, or launch Minecraft.
-- No prebuilt EXE or mod JAR is included yet. Build them using the commands above.
-- GitHub's **Code → Download ZIP** can download the complete source repository as a ZIP archive.
+## Honest scope
+The listed modules above are implemented client-side features. This is not a cheat client: it does not include combat automation, server-side changes, or bypasses. The launcher does not perform Microsoft account authentication or install Fabric/API automatically.
