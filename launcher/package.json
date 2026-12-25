@@ -20,7 +20,14 @@
     },
     "files": [
       "main.js",
+      "preload.js",
       "index.html"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/mod.jar",
+        "to": "mod.jar"
+      }
     ]
   }
 }
