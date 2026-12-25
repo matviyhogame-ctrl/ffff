@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "ny_pogody_visuals",
+  "version": "${version}",
+  "name": "NY POGODY VISUALS",
+  "description": "A polished client-side visual menu prototype inspired by Ну, погоди!",
+  "authors": [
+    "NY POGODY Team"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.nypogody.visuals.NyPogodyClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
